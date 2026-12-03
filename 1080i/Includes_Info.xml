@@ -883,7 +883,9 @@
                     <!-- Info Pill -->
                     <include content="Info_Line_Flag" condition="!Skin.String(InfoTags.Style)">
                         <param name="flag">flags/$VAR[Color_Directory]/$INFO[$PARAM[source].VideoResolution,resolution/,.png]</param>
-                        <param name="fallback">flags/$VAR[Color_Directory]/resolution/nfo.png</param>
+                        <!-- MISC375: START Infoline: custom Info tag -->
+                        <!-- param name="fallback">flags/$VAR[Color_Directory]/resolution/nfo.png</param -->
+                        <!-- MISC375: END Infoline: custom Info tag -->                     
                         <param name="width">66</param>
                         <param name="left">-10</param>
                     </include>
