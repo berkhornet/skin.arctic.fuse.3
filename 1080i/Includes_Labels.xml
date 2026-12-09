@@ -1624,14 +1624,14 @@
         <!-- MISC308: Video Library Movies -->
         <!-- value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,movies) + $EXP[Exp_View_512] + String.IsEqual(System.CurrentControlID,512)">Movies: [COLOR=main_fg_70]$INFO[ListItem.Title][/COLOR]</value -->
         <!-- Movies listed within a Collection/Set -->
-        <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,movies) + $EXP[Exp_View_512] + String.IsEqual(System.CurrentControlID,512) + String.Contains(Container.FolderPath,sets)">Movies: Collections: [COLOR=main_fg_70]$INFO[ListItem.Set][/COLOR]</value>
-        <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,movies) + String.Contains(Container.FolderPath,sets)">Movies: Collections: [COLOR=main_fg_70]$INFO[ListItem.Set][/COLOR]</value>
+        <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,movies) + $EXP[Exp_View_512] + String.IsEqual(System.CurrentControlID,512) + String.Contains(Container.FolderPath,sets)">Movies: Sets: [COLOR=main_fg_70]$INFO[ListItem.Set][/COLOR]</value>
+        <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,movies) + String.Contains(Container.FolderPath,sets)">Movies: Sets: [COLOR=main_fg_70]$INFO[ListItem.Set][/COLOR]</value>
         <!-- Standard List of Movies -->
         <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,movies) + $EXP[Exp_View_512] + String.IsEqual(System.CurrentControlID,512)">Movies</value>
         <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,movies)">Movies</value>
         <!-- value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,sets) + $EXP[Exp_View_512] + String.IsEqual(System.CurrentControlID,512)">Movies: Collections: [COLOR=main_fg_70]$INFO[ListItem.Title][/COLOR]</value -->
-        <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,sets) + $EXP[Exp_View_512] + String.IsEqual(System.CurrentControlID,512)">Movies: Collections</value>        
-        <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,sets)">Movies: Collections</value>
+        <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,sets) + $EXP[Exp_View_512] + String.IsEqual(System.CurrentControlID,512)">Movies: Sets</value>        
+        <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,sets)">Movies: Sets</value>
         <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,genres) + String.Contains(Container.FolderPath,movies)">Movies: Genres</value>
         <!-- MISC308: Video Library Playlists -->
         <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,playlists)">Videos: Playlists</value>       
