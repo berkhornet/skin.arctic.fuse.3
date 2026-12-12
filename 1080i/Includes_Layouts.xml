@@ -2852,10 +2852,12 @@
             </include>
             <control type="group">
                 <height>$PARAM[item_h]</height>
-                <include content="Object_ProgressLine">
+                <!-- MISC328: No progress line on Home Page widgets - "  + condition !$EXP[Home_Page]" added -->              
+                <!-- include content="Object_ProgressLine" -->
+                <include content="Object_ProgressLine" condition="!$EXP[Home_Page]">               
                     <param name="progress">ListItem.$PARAM[progress]</param>
                     <param name="centerbottom">$PARAM[progress_centerbottom]</param>
-                </include>
+                </include>                           
             </control>
         </definition>
     </include>
@@ -3338,11 +3340,13 @@
                     <param name="icon">$INFO[ListItem.Art(clearlogo)]</param>
                     <visible>$PARAM[misc]</visible>
                 </include>
-
-                <include content="Object_ProgressLine">
+                
+                <!-- MISC328: No progress line on Home Page widgets - "  + condition !$EXP[Home_Page]" added -->              
+                <!-- include content="Object_ProgressLine" -->
+                <include content="Object_ProgressLine" condition="!$EXP[Home_Page]">               
                     <param name="progress">ListItem.$PARAM[progress]</param>
                     <param name="centerbottom">$PARAM[progress_centerbottom]</param>
-                </include>
+                </include>                   
             </control>
         </definition>
     </include>
