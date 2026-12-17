@@ -347,7 +347,7 @@
                     <visible>Window.IsVisible($PARAM[window]) + [$PARAM[is_power] | !Window.IsVisible(1170)]</visible>
                     <!-- MISC363: START disable "selected" background -->
                     <!-- control type="image">      
-                        <include>Texture_Menu_Highlight_H</include>
+                        <include>Texture_Circle_Highlight_H</include>
                     </control -->
                     <!-- MISC363: END disable "selected" background --> 
                     <control type="image">
@@ -646,7 +646,7 @@
                     <width>80</width>
                     <visible>$PARAM[use_icons]</visible>
                     <control type="image">
-                        <include>Texture_Menu_Highlight_H</include>
+                        <include>Texture_Circle_Highlight_H</include>
                     </control>
                     <control type="image">
                         <include>Home_Grouplist_Icon_Definition</include>
@@ -869,6 +869,7 @@
                         <param name="window">$PARAM[window]</param>
                         <param name="condition">Window.IsVisible($PARAM[window])</param>
                     </include>
+                    <include>Texture_Circle_Highlight_Focus_H</include>
                     <texturenofocus />
                 </control>
                 <control type="group">
@@ -888,7 +889,7 @@
                     <visible>Window.IsVisible($PARAM[window]) + Integer.IsEqual(System.CurrentControlID,300)</visible>
                     <!-- MISC363: START remove Highlight texture -->
                     <!-- control type="image">
-                        <include>Texture_Menu_Highlight_H</include>
+                        <include>Texture_Circle_Highlight_H</include>
                     </control -->
                     <!-- MISC363: END remove Highlight texture -->  
                     <control type="image">
