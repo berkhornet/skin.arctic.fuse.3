@@ -27,7 +27,16 @@
                 <size>24</size>
                 <style>uppercase</style>
             </font>
-
+            
+            <!-- MISC363: START Custom Home Page menu font -->
+            <font>
+                <name>font_homemenu</name>
+                <filename>LeagueSpartan-ExtraBold.ttf</filename>
+                <size>34</size>
+                <style>uppercase</style>
+            </font>
+            
+            <!-- MISC363: END Custom Home Page menu font -->
             <!-- Keyboard Symbol Font -->
             <font>
                 <name>font_midi_iconic</name>
@@ -156,6 +165,14 @@
                 <size>$PARAM[size_main_x2]</size>
                 <linespacing>$PARAM[plot_linespacing_head]</linespacing>
             </font>
+            
+            <!-- MISC362: START Enable additional title fonts -->
+            <font>
+                <name>font_title_midi_6</name>
+                <filename>titles/Aboreto.ttf</filename>
+                <size>50</size>
+            </font>
+            <!-- MISC362: END Enable additional title fonts -->            
 
             <!-- Bold Fonts -->
             <font>
