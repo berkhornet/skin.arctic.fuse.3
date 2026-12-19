@@ -708,12 +708,8 @@
                 <left>$PARAM[left]</left>
                 <width>$PARAM[width]</width>
                 <height>info_title_h</height>
-                <!-- MISC361: START disable Clearlogo and original text title controls-->
+                <!-- MISC361: START disable Clearlogo and original text title controls-->                
                 <!-- control type="image">
-                    <height>info_title_logo_h</height>
-                    <aspectratio align="left" aligny="center">keep</aspectratio>
-                <height>$PARAM[height]</height>
-                <control type="image">
                     <height>$PARAM[logo_height]</height>
                     <aspectratio align="left" aligny="$PARAM[logo_aligny]">keep</aspectratio>
                     <fadetime>0</fadetime>
