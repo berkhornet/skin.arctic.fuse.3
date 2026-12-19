@@ -1660,8 +1660,10 @@
         <!-- value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,tvshows) + $EXP[Exp_View_512] + String.IsEqual(System.CurrentControlID,512)">TV Shows: [COLOR=main_fg_70]$INFO[ListItem.Title][/COLOR]</value -->
         <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,tvshows) + $EXP[Exp_View_512] + String.IsEqual(System.CurrentControlID,512)">TV Shows</value>
         <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,tvshows)">TV Shows</value>
-        <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,seasons)">TV Shows</value>
-        <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,episodes)">TV Shows</value>
+        <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,seasons + String.IsEqual(ListItem.Season,0)">Season: Specials</value>       
+		<value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,seasons)">Season: $INFO[ListItem.Season]</value>
+        <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,episodes + String.IsEqual(ListItem.Season,0)">Season: Specials</value>
+        <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,episodes)">Season: $INFO[ListItem.Season]</value>
         <value condition="Window.IsVisible(10025) + String.Contains(Container.FolderPath,tv_show_collections)">TV Shows: Collections</value>
         <value condition="Window.IsVisible(10025) + String.IsEqual(Container.Content,genres) + String.Contains(Container.FolderPath,tvshows)">TV Shows: Genres</value>
         <!-- MISC308: Video Library Movies -->
