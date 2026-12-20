@@ -360,4 +360,24 @@
     </include> 
     <!-- MISC367: END Custom Furniture Header -->
 
+    <!-- MISC361: START Custom_Info_Title_Text -->
+    <include name="Custom_Info_Title_Text">
+        <param name="visible">true</param>
+        <param name="wrapmultiline">false</param>
+        <definition>
+            <control type="label">
+                <wrapmultiline>false</wrapmultiline>
+                <scroll>true</scroll>
+                <scrollsuffix> | </scrollsuffix>
+                <scrollspeed>30</scrollspeed>                
+                <label>$INFO[$PARAM[title]]</label>
+                <font>font_title_midi_6</font>
+                <aligny>center</aligny>
+                <visible>$PARAM[visible]</visible>
+                <textcolor>$PARAM[colordiffuse]_100</textcolor>
+            </control>
+        </definition>
+    </include>
+    <!-- MISC361: END Custom_Info_Title_Text -->    
+
 </includes>
