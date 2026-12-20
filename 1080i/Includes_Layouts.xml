@@ -697,7 +697,7 @@
                         <!-- PVR301: Channel Number -->
                         <control type="label">                          
                             <left>45</left>
-                            <top>-2</top>
+                            <top>13</top>
                             <width>60</width>
                             <height>53</height>                                 
                             <align>left</align>
@@ -706,7 +706,7 @@
                         <!-- PVR301: Channel Icon -->
                         <control type="image">                          
                             <left>107</left>
-                            <top>-7</top>
+                            <top>8</top>
                             <width>203</width>
                             <height>64</height>                                 
                             <texture>$VAR[ImagePVREPGIcon]</texture>
@@ -729,7 +729,7 @@
                         <!-- PVR301: Channel Resolution Icon -->
                         <control type="image">                      
                             <left>322</left>
-                            <top>16</top>
+                            <top>32</top>
                             <width>70</width>
                             <height>38</height>                                 
                             <texture>$VAR[ImagePVRChannelResolutionIcon]</texture>
