@@ -380,4 +380,21 @@
     </include>
     <!-- MISC361: END Custom_Info_Title_Text -->    
 
+    <!-- MISC308: START Custom Section Headers -->
+    <variable name="Custom_Season_Title">
+        <value condition="String.IsEqual(ListItem.Season,0)">Specials</value>
+        <value condition="String.StartsWith(ListItem.Label,Series)">Season $INFO[ListItem.Season]</value>
+        <value condition="String.StartsWith(ListItem.Label,Season)">Season $INFO[ListItem.Season]</value>
+        <value condition="String.StartsWith(ListItem.Label,Mini Series)">$INFO[ListItem.Label]</value>
+        <value condition="String.StartsWith(ListItem.Label,Specials)">Specials</value>   
+        <value condition="String.IsEmpty(ListItem.Label)">Season $INFO[ListItem.Season]</value>
+        <value>Season $INFO[ListItem.Season]: $INFO[ListItem.Label]</value>
+    </variable>
+    
+    <variable name="Custom_Episode_Season_Title">
+        <value condition="String.IsEqual(ListItem.Season,0)">Specials</value>
+        <value>Season $INFO[ListItem.Season]</value>            
+    </variable> 
+    <!-- MISC308: END Custom Section Headers -->
+    
 </includes>
