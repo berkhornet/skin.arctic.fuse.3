@@ -1386,14 +1386,15 @@
     <include name="Info_Plot_Main_Plotline">
         <param name="default_info">Tagline</param>
         <definition>
+		
             <!-- No Plotline -->
             <include content="Info_Plot_TextBox"  condition="Skin.String(Plotline.$PARAM[dbtype],None)">
                 <param name="label">$INFO[$PARAM[container]$PARAM[listitem].Plot]</param>
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="height">$PARAM[height]</param>
                 <param name="width">$PARAM[width]</param>
-            </include>
-
+            </include>		
+		
             <!-- Episodes Plotline -->
             <include content="Info_Plot_Main_Plotline_Content" condition="Skin.String(Plotline.$PARAM[dbtype],Episodes)">
                 <param name="label">$INFO[ListItem.Property(watchedepisodes),$LOCALIZE[16102] , $LOCALIZE[1443] ]$INFO[ListItem.Property(totalepisodes)] $LOCALIZE[20453]</param>
@@ -1453,14 +1454,18 @@
             </include>
         </control>
 
-        <!-- TVShow / Season -->
+        <!-- MISC376: Season removed from comment -->
+        <!-- TVShow -->
         <control type="group">
             <visible>$PARAM[visible]</visible>
             <visible>![$PARAM[override]]</visible>
-            <visible>String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow)</visible>
-            <height>$PARAM[height]</height>
+			<!-- MISC376: START only visible for TV show -->
+            <!-- visible>String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow)</visible -->
+            <visible>String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow)</visible>
+			<!-- MISC376: END only visible for TV show -->            
+			<height>$PARAM[height]</height>
             <include content="Info_Plot_Main_Plotline">
-                <param name="dbtype">tvshow</param>
+                <param name="dbtype">tvshow</param>				
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="container">$PARAM[container]</param>
                 <param name="listitem">$PARAM[listitem]</param>
@@ -1468,6 +1473,24 @@
                 <param name="width">$PARAM[width]</param>
             </include>
         </control>
+
+        <!-- MISC376: START Custom group for Seasons -->
+        <!-- Season -->
+        <control type="group">
+            <visible>$PARAM[visible]</visible>
+            <visible>![$PARAM[override]]</visible>
+            <visible>String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season)</visible>
+            <height>$PARAM[height]</height>
+            <include content="Custom_Info_Plot_Main_Plotline">
+                <param name="dbtype">tvshow</param>				
+                <param name="colordiffuse">$PARAM[colordiffuse]</param>
+                <param name="container">$PARAM[container]</param>
+                <param name="listitem">$PARAM[listitem]</param>
+                <param name="height">$PARAM[height]</param>
+                <param name="width">$PARAM[width]</param>
+            </include>
+        </control>
+        <!-- MISC376: END Custom group for Seasons -->
 
         <!-- Channel -->
         <control type="group">

@@ -397,4 +397,22 @@
     </variable> 
     <!-- MISC308: END Custom Section Headers -->
     
+	<!-- MISC376: START Custom TV Show season plot display -->
+	<variable name="Custom_Season_Plot">
+	    <value condition="String.IsEqual(Container.Content,seasons) + !String.IsEmpty(ListItem.Plot)">$INFO[ListItem.Plot]</value>
+		<value>$INFO[Container.ShowPlot] (TV Show Plot)</value>
+	</variable>
+	
+    <include name="Custom_Info_Plot_Main_Plotline">
+	    <param name="default_info">Tagline</param>
+		<definition>
+            <include content="Info_Plot_TextBox" condition="Skin.String(Plotline.$PARAM[dbtype],None)">
+                <param name="label">$VAR[Custom_Season_Plot]</param>
+                <param name="colordiffuse">$PARAM[colordiffuse]</param>
+                <param name="height">$PARAM[height]</param>
+                <param name="width">$PARAM[width]</param>
+            </include>		
+		</definition>
+	</include>
+	<!-- MISC376: END Custom TV Show season plot display -->    
 </includes>
