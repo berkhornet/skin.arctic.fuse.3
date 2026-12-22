@@ -361,11 +361,6 @@
         <value>$LOCALIZE[24138]</value>
     </variable>
 
-    <variable name="Label_Settings_WidgetNoResults">
-        <value condition="Skin.HasSetting(Widgets.DisableNoResultsItem)">$LOCALIZE[19022]</value>
-        <value>$LOCALIZE[19218]</value>
-    </variable>
-
     <variable name="Label_Settings_WidgetPlayAction">
         <value condition="Skin.String(HomeSwitcher.home.PlayAction,info)">$LOCALIZE[19033]</value>
         <value condition="Skin.String(HomeSwitcher.home.PlayAction,context)">$LOCALIZE[31928]</value>
@@ -1020,7 +1015,7 @@
         <value condition="!String.IsEmpty(VideoPlayer.Director)">$INFO[VideoPlayer.Director]</value>
         <value condition="!String.IsEmpty(VideoPlayer.Studio)">$INFO[VideoPlayer.Studio]</value>
         <value condition="!String.IsEmpty(VideoPlayer.Premiered)">$INFO[VideoPlayer.Premiered]</value>
-        <value>$INFO[System.Date(d MMM YYYY)]</value>
+        <value>$INFO[Window(Home).Property(LongDate)]</value>
     </variable>
 
     <variable name="Label_NowPlayingSubLabel">
@@ -1517,6 +1512,11 @@
     <variable name="Label_MediaList_Year">
         <value condition="String.IsEqual(ListItem.DBType,episode)">$VAR[Label_Plot_Episode_Number]</value>
         <value condition="String.IsEqual(ListItem.DBType,song)">$INFO[ListItem.Duration]</value>
+        <value>$INFO[ListItem.Year]</value>
+    </variable>
+
+    <variable name="Label_Shelf_Year">
+        <value condition="String.IsEqual(ListItem.DBType,episode)">$VAR[Label_Plot_Episode_Number]</value>
         <value>$INFO[ListItem.Year]</value>
     </variable>
 
