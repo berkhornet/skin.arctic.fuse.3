@@ -698,7 +698,7 @@
                         <!-- PVR301: For Club Specific Channels, display Icon (Club Badge) -->
                         <control type="image">  
                             <left>327</left>
-                            <top>-4</top>
+                            <top>16</top>
                             <width>60</width>
                             <height>60</height>                                 
                             <texture>$INFO[ListItem.Icon]</texture>
