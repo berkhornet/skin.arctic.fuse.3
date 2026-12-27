@@ -22,71 +22,66 @@
 	<expression name="Standard_Channel">Integer.IsLessOrEqual(ListItem.ChannelNumberLabel,499)</expression>
 	<expression name="247_Channel">Integer.IsGreater(ListItem.ChannelNumberLabel,900)</expression>
     
-    <!-- Anova Live Football Channel Groups -->
-    <expression name="Live_Football_Anova_EPL_Club">[Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,501) + Integer.IsLessOrEqual(ListItem.ChannelNumberLabel,520)]</expression>
-    <expression name="Live_Football_Anova_EFLC_Club">[Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,521) + Integer.IsLessOrEqual(ListItem.ChannelNumberLabel,544)]</expression>
-    <expression name="Live_Football_Anova_EFL1_Club">[Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,545) + Integer.IsLessOrEqual(ListItem.ChannelNumberLabel,568)]</expression>
-    <expression name="Live_Football_Anova_EFL2_Club">[Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,569) + Integer.IsLessOrEqual(ListItem.ChannelNumberLabel,592)]</expression>
-    <expression name="Live_Football_Anova_EPL_Fixture">[Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,593) + Integer.IsLessOrEqual(ListItem.ChannelNumberLabel,699) + String.StartsWith(ListItem.ChannelName,"EPL"]</expression>
-    <expression name="Live_Football_Anova_EFL_Fixture">[Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,593) + Integer.IsLessOrEqual(ListItem.ChannelNumberLabel,699) + String.StartsWith(ListItem.ChannelName,"EFL"]</expression>    
-    <expression name="Live_Football_Anova_EFLC_Fixture">$EXP[Live_Football_Anova_EFL_Fixture] + String.Contains(ListItem.ChannelName,"(CH)")</expression>
-    <expression name="Live_Football_Anova_EFL1_Fixture">$EXP[Live_Football_Anova_EFL_Fixture] + String.Contains(ListItem.ChannelName,"(L1)")</expression>
-    <expression name="Live_Football_Anova_EFL2_Fixture">$EXP[Live_Football_Anova_EFL_Fixture] + String.Contains(ListItem.ChannelName,"(L2)")</expression>
-    <!-- expression name="Live_Football_Anova_EFL_Fixture">$EXP[Live_Football_Anova_EFL_Fixture] + String.Contains(ListItem.ChannelName,"(EFL)")</expression -->
-    <expression name="Live_Football_Anova_SPL_Club">[Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,639) + Integer.IsLessOrEqual(ListItem.ChannelNumberLabel,650)]</expression>
-    <expression name="Live_Football_Anova_SPL_Fixture">[Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,651) + Integer.IsLessOrEqual(ListItem.ChannelNumberLabel,656)]</expression>
-    <expression name="Live_Football_Anova_SPFLC_Fixture">[Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,657) + Integer.IsLessOrEqual(ListItem.ChannelNumberLabel,661)]</expression>
-    <expression name="Live_Football_Anova_ScottishCup_Fixture">[Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,662) + Integer.IsLessOrEqual(ListItem.ChannelNumberLabel,669)]</expression>
-    <expression name="Live_Football_Anova_UEFA_Fixture">[Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,670) + Integer.IsLessOrEqual(ListItem.ChannelNumberLabel,699)]</expression>
-    <expression name="Live_Football_Anova">[Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,501) + Integer.IsLessOrEqual(ListItem.ChannelNumberLabel,699)] | [Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,861) + Integer.IsLessOrEqual(ListItem.ChannelNumberLabel,870)]</expression>    
-    <expression name="Live_Football_Anova_SkySportsPlus">[Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,801) + Integer.IsLessOrEqual(ListItem.ChannelNumberLabel,860)]</expression>
-    <expression name="Live_Football_Anova_MLS">[Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,861) + Integer.IsLessOrEqual(ListItem.ChannelNumberLabel,870)]</expression>
-    
-    <!--  Anova Live Football League / Cup Expressions -->
-	<expression name="Live_EPL_Anova">$EXP[Live_Football_Anova_EPL_Club] | $EXP[Live_Football_Anova_EPL_Fixture]</expression>
-	<expression name="Live_EFLC_Anova">$EXP[Live_Football_Anova_EFLC_Club] | $EXP[Live_Football_Anova_EFLC_Fixture]</expression>
-	<expression name="Live_EFL1_Anova">$EXP[Live_Football_Anova_EFL1_Club] | $EXP[Live_Football_Anova_EFL1_Fixture]</expression>
-	<expression name="Live_EFL2_Anova">$EXP[Live_Football_Anova_EFL2_Club] | $EXP[Live_Football_Anova_EFL2_Fixture]</expression>
-    <expression name="Live_EFL_Anova">$EXP[Live_EFLC_Anova] | $EXP[Live_EFL1_Anova] | $EXP[Live_EFL2_Anova] | $EXP[Live_Football_Anova_EFL_Fixture]</expression>
-    <!-- expression name="Live_FAC_Anova">$EXP[Live_Football_Anova] + String.StartsWith(ListItem.ChannelName,"EFL") + String.Contains(ListItem.ChannelName,"(FA)")</expression -->
-	<expression name="Live_UEFA_Anova">$EXP[Live_Football_Anova_UEFA_Fixture]</expression>
-    <expression name="Live_SPL_Anova">$EXP[Live_Football_Anova_SPL_Club] | $EXP[Live_Football_Anova_SPL_Fixture]</expression>
-	<expression name="Live_SPFLC_Anova">$EXP[Live_Football_Anova_SPFLC_Fixture]</expression>
-    <expression name="Live_ScottishCup_Anova">$EXP[Live_Football_Anova_ScottishCup_Fixture]</expression>
-    <!-- expression name="Live_NL_Anova">$EXP[Live_Football_Anova] + String.StartsWith(ListItem.ChannelName,"NATIONAL LEAGUE")</expression -->
-    <expression name="Live_Football_FHNatho">Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,701) + Integer.IsLessOrEqual(ListItem.ChannelNumberLabel,799)</expression>
-	<expression name="Live_EPL_FHNatho">$EXP[Live_Football_FHNatho] + String.Contains(ListItem.ChannelName,"LIVE EPL ")</expression>
-    <expression name="Live_EFL_FHNatho">$EXP[Live_Football_FHNatho] + String.Contains(ListItem.ChannelName,"LIVE EFL ")</expression>
-	<expression name="Live_EFLC_FHNatho">$EXP[Live_Football_FHNatho] + String.Contains(ListItem.ChannelName,"LIVE EFL ") + String.Contains(ListItem.ChannelName,"(CH)")</expression>
-	<expression name="Live_EFL1_FHNatho">$EXP[Live_Football_FHNatho] + String.Contains(ListItem.ChannelName,"LIVE EFL ") + String.Contains(ListItem.ChannelName,"(L1)")</expression>
-	<expression name="Live_EFL2_FHNatho">$EXP[Live_Football_FHNatho] + String.Contains(ListItem.ChannelName,"LIVE EFL ") + String.Contains(ListItem.ChannelName,"(L2)")</expression>
-	<expression name="Live_FAC_FHNatho">$EXP[Live_Football_FHNatho] + String.Contains(ListItem.ChannelName,"LIVE EFL ") + String.Contains(ListItem.ChannelName,"(FA)")</expression>
-	<expression name="Live_EFLPJT_FHNatho">$EXP[Live_Football_FHNatho] + String.Contains(ListItem.ChannelName,"LIVE EFL ") + String.Contains(ListItem.ChannelName,"(ELT)")</expression>	
-	<expression name="Live_Football_FHNatho_SPL_Club">Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,747) + Integer.IsLessOrEqual(ListItem.ChannelNumberLabel,758)</expression> 
-    <expression name="Live_Football_Club_Channel">[$EXP[Live_Football_Anova_EPL_Club] | $EXP[Live_Football_Anova_EFLC_Club] | $EXP[Live_Football_Anova_EFL1_Club] | $EXP[Live_Football_Anova_EFL2_Club] | $EXP[Live_Football_Anova_SPL_Club] | $EXP[Live_Football_FHNatho_SPL_Club]]</expression>
+    <expression name="PVR_Anova">String.Contains(ListItem.MediaProviders,"Anova")</expression>
+    <expression name="PVR_FHNatho">String.IsEqual(ListItem.MediaProviders,FH Natho)</expression>
+    <!-- Anova Club Channels -->
+    <expression name="PVR_Anova_EPL_Club">$EXP[PVR_Anova] + String.StartsWith(ListItem.ChannelName,"EPL ")</expression>
+    <expression name="PVR_Anova_EFLC_Club">$EXP[PVR_Anova] + String.StartsWith(ListItem.ChannelName,"CHAMP ")</expression>
+    <expression name="PVR_Anova_EFL1_Club">$EXP[PVR_Anova] + String.StartsWith(ListItem.ChannelName,"L1 ")</expression>
+    <expression name="PVR_Anova_EFL2_Club">$EXP[PVR_Anova] + String.StartsWith(ListItem.ChannelName,"L2 ")</expression>
+    <expression name="PVR_Anova_SPL_Club">$EXP[PVR_Anova] + String.StartsWith(ListItem.ChannelName,"SPL " + !String.StartsWith(ListItem.ChannelName,"SPL 0")</expression>
+    <!-- Anova Fixture Channels -->
+    <expression name="PVR_Anova_EPL_Fixture">$EXP[PVR_Anova] + [String.StartsWith(ListItem.ChannelName,"EPL0") | String.StartsWith(ListItem.ChannelName,"EPL1")]</expression>
+    <expression name="PVR_Anova_EFLC_Fixture">$EXP[PVR_Anova] + String.Contains(ListItem.ChannelName,"(CH)")</expression>
+    <expression name="PVR_Anova_EFL1_Fixture">$EXP[PVR_Anova] + String.Contains(ListItem.ChannelName,"(L1)")</expression>
+    <expression name="PVR_Anova_EFL2_Fixture">$EXP[PVR_Anova] + String.Contains(ListItem.ChannelName,"(L2)")</expression>
+    <expression name="PVR_Anova_EFL_Fixture">$EXP[PVR_Anova] + String.StartsWith(ListItem.ChannelName,"EFL")</expression>
+    <expression name="PVR_Anova_SPL_Fixture">$EXP[PVR_Anova] + [String.StartsWith(ListItem.ChannelName,"SPL 0") | String.StartsWith(ListItem.ChannelName,"SPL0") | String.StartsWith(ListItem.ChannelName,"Scottish") | String.StartsWith(ListItem.ChannelName,"SPFL")]</expression>
+    <expression name="PVR_Anova_UEFA_Fixture">$EXP[PVR_Anova] + String.StartsWith(ListItem.ChannelName,"UEFA")</expression>    
+    <expression name="PVR_Anova_SkySports+_Fixture">$EXP[PVR_Anova] + String.StartsWith(ListItem.ChannelName,"Sky Sports") + String.Contains(ListItem.ChannelName,"Event") + !String.Contains(ListItem.ChannelName,"Main")</expression>    
+    <expression name="PVR_Anova_MLS_Fixture">$EXP[PVR_Anova] + [String.Contains(ListItem.ChannelName,"MLS") | String.Contains(ListItem.ChannelName,":MLS")]</expression>      
+    <!--  Anova Live Football Expressions (Club or Fixture) -->
+	<expression name="PVR_Anova_EPL">$EXP[PVR_Anova_EPL_Club] | $EXP[PVR_Anova_EPL_Fixture]</expression>
+	<expression name="PVR_Anova_EFLC">$EXP[PVR_Anova_EFLC_Club] | $EXP[PVR_Anova_EFLC_Fixture]</expression>
+	<expression name="PVR_Anova_EFL1">$EXP[PVR_Anova_EFL1_Club] | $EXP[PVR_Anova_EFL1_Fixture]</expression>
+	<expression name="PVR_Anova_EFL2">$EXP[PVR_Anova_EFL2_Club] | $EXP[PVR_Anova_EFL2_Fixture]</expression>
+    <expression name="PVR_Anova_EFL">$EXP[PVR_Anova_EFL_Fixture]</expression>
+    <expression name="PVR_Anova_SPL">$EXP[PVR_Anova_SPL_Club] | $EXP[PVR_Anova_SPL_Fixture]</expression>
+    <expression name="PVR_Anova_Live_Football">$EXP[PVR_Anova_EPL] | $EXP[PVR_Anova_EFLC] | $EXP[PVR_Anova_EFL1] | $EXP[PVR_Anova_EFL2] | $EXP[PVR_Anova_EFL_Fixture] | $EXP[PVR_Anova_SPL]</expression>
 
-	<!-- PVR301: Variable for Channel Icon -->
-	<variable name="ImagePVREPGIcon">
-		<value condition="$EXP[Standard_Channel]">$INFO[ListItem.Icon]</value>
-		<value condition="$EXP[247_Channel]">$INFO[ListItem.Icon]</value>
-		<value condition="$EXP[Live_EPL_Anova] | $EXP[Live_EPL_FHNatho]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE EPL.png</value>
-		<value condition="$EXP[Live_EFLC_Anova] | $EXP[Live_EFLC_FHNatho]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE EFL C.png</value>
-		<value condition="$EXP[Live_EFL1_Anova] | $EXP[Live_EFL1_FHNatho]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE EFL L1.png</value>
-		<value condition="$EXP[Live_EFL2_Anova] | $EXP[Live_EFL2_FHNatho]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE EFL L2.png</value>
-		<value condition="$EXP[Live_FAC_Anova] | $EXP[Live_FAC_FHNatho]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE FAC.png</value>
+    <!--  FH Natho Live Football Expressions --> 
+    <expression name="PVR_FHNatho_EPL">$EXP[PVR_FHNatho] + String.StartsWith(ListItem.ChannelName,"LIVE EPL ")</expression>
+    <expression name="PVR_FHNatho_EFL">$EXP[PVR_FHNatho] + String.StartsWith(ListItem.ChannelName,"LIVE EFL ")</expression>
+    <expression name="PVR_FHNatho_EFLC">$EXP[PVR_FHNatho] + String.StartsWith(ListItem.ChannelName,"LIVE EFL ") + String.Contains(ListItem.ChannelName,"(CH)")</expression>
+    <expression name="PVR_FHNatho_EFL1">$EXP[PVR_FHNatho] + String.StartsWith(ListItem.ChannelName,"LIVE EFL ") + String.Contains(ListItem.ChannelName,"(L1)")</expression>
+    <expression name="PVR_FHNatho_EFL2">$EXP[PVR_FHNatho] + String.StartsWith(ListItem.ChannelName,"LIVE EFL ") + String.Contains(ListItem.ChannelName,"(L2)")</expression>
+    <expression name="PVR_FHNatho_SPL_Club">$EXP[PVR_FHNatho] + String.StartsWith(ListItem.ChannelName,"SPL ")</expression>     
+    <expression name="PVR_FHNatho_Live_Football">$EXP[PVR_FHNatho_EPL] | $EXP[PVR_FHNatho_EFLC] | $EXP[PVR_FHNatho_EFL1] | $EXP[PVR_FHNatho_EFL2] | $EXP[PVR_FHNatho_SPL_Club]</expression>
+    
+    <!-- Expressions used by Skin -->
+    <expression name="PVR_Football_Club_Channel">$EXP[PVR_Anova_EPL_Club] | $EXP[PVR_Anova_EFLC_Club] | $EXP[PVR_Anova_EFL1_Club] | $EXP[PVR_Anova_EFL2_Club] | $EXP[PVR_Anova_SPL_Club] | $EXP[PVR_FHNatho_SPL_Club]</expression>
+    <expression name="PVR_Live_Football">$EXP[PVR_Anova_EPL] | $EXP[PVR_Anova_EFLC] | $EXP[PVR_Anova_EFL1] | $EXP[PVR_Anova_EFL2] | $EXP[PVR_Anova_EFL_Fixture] | $EXP[PVR_FHNatho_SPL_Club]</expression>
+
+    <!-- PVR301: START Variable for Channel Icon -->
+    <variable name="ImagePVREPGIcon">
+        <value condition="$EXP[PVR_Anova_EPL] | $EXP[PVR_FHNatho_EPL]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE EPL.png</value>
+        <value condition="$EXP[PVR_Anova_EFLC] | $EXP[PVR_FHNatho_EFLC]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE EFL C.png</value>
+        <value condition="$EXP[PVR_Anova_EFL1] | $EXP[PVR_FHNatho_EFL1]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE EFL L1.png</value>
+        <value condition="$EXP[PVR_Anova_EFL2] | $EXP[PVR_FHNatho_EFL2]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE EFL L2.png</value>
+        <value condition="$EXP[PVR_Anova_EFL] | $EXP[PVR_FHNatho_EFL]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE EFL.png</value>
+        <value condition="$EXP[PVR_Anova_SPL] | $EXP[PVR_FHNatho_SPL_Club]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE SPFL PREMIERSHIP.png</value>
+        <value condition="$EXP[PVR_Anova_UEFA_Fixture]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE UEFA.png</value>
+        <value condition="$EXP[PVR_Anova_SkySports+_Fixture]">special://userdata/customisations\PVR\PVR Logo Pack\SKY SPORTS+ EVENTS.png</value>
+        <value condition="$EXP[PVR_Anova_MLS_Fixture]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE MLS.png</value>
+        <!--value condition="$EXP[Live_FAC_Anova] | $EXP[Live_FAC_FHNatho]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE FAC.png</value>
         <value condition="$EXP[Live_EFLPJT_FHNatho]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE EFL.png</value>
         <value condition="$EXP[Live_EFL_Anova] | $EXP[Live_EFL_FHNatho]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE EFL.png</value>
-        <!-- value condition="$EXP[Live_NL_Anova]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE NATIONAL LEAGUE.png</value -->
-		<value condition="$EXP[Live_UEFA_Anova]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE UEFA.png</value>
         <value condition="$EXP[Live_SPL_Anova] | $EXP[Live_Football_FHNatho_SPL_Club]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE SPFL PREMIERSHIP.png</value>
-		<value condition="$EXP[Live_SPFLC_Anova]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE SPFL CHAMPIONSHIP.png</value>
-        <value condition="$EXP[Live_ScottishCup_Anova]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE SCOTTISH LEAGUE CUP.png</value>
-        
-        <value condition="$EXP[Live_Football_Anova_SkySportsPlus]">special://userdata/customisations\PVR\PVR Logo Pack\SKY SPORTS+ EVENTS.png</value>
-        <value condition="$EXP[Live_Football_Anova_MLS]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE MLS.png</value>
-        
+        <value condition="$EXP[Live_SPFLC_Anova]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE SPFL CHAMPIONSHIP.png</value>
+        <value condition="$EXP[Live_ScottishCup_Anova]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE SCOTTISH LEAGUE CUP.png</value -->             
         <value>$INFO[ListItem.Icon]</value>
 	</variable>
+    <!-- PVR301: END Variable for Channel Icon -->
     
     <!-- PVR301: Variable for Sky Sports+ Channels, display Event No. -->
     <variable name="TextPVREPGSkySportsPlusEventNo">
@@ -155,35 +150,29 @@
     
     <!-- PVR310: Expressions and variable for EPG Plotbox -->
     <variable name="TextPVREPGProgramPlot">
-        <value condition="$EXP[Standard_Channel]">$VAR[Label_Plot]</value>
-        <value condition="$EXP[247_Channel]">All Day, Every Day</value>
-        <value condition="$EXP[Live_Football_Anova] | $EXP[Live_Football_FHNatho]">[CR]Live Football (Match Time Only).</value>
-        <value condition="$EXP[Live_Football_Anova_SkySportsPlus]">[CR]Live Football and other Sports Events (Event Time Only).</value>
-        <value>$INFO[ListItem.Label]</value>
+        <value condition="$EXP[PVR_Anova_Live_Football] | $EXP[PVR_FHNatho_Live_Football]">[CR]Live Football (Match Time Only).</value>
+        <value condition="$EXP[PVR_Anova_SkySports+_Fixture]">[CR]Live Football and other Sports Events (Event Time Only).</value>
+        <value>$VAR[Label_Plot]</value>
     </variable>
     
     <variable name="TextPVREPGProgramInfo">
-        <value condition="$EXP[Standard_Channel]">$INFO[ListItem.Label]</value>
-        <value condition="$EXP[247_Channel]">$INFO[ListItem.ChannelName] ... All Day, Every Day</value>
-        <value condition="$EXP[Live_Football_Anova]">$INFO[ListItem.ChannelName]</value>
-        <value condition="$EXP[Live_Football_FHNatho]">$INFO[ListItem.ChannelName]</value>
-        <value condition="$EXP[Live_Football_Anova_SkySportsPlus]">EVENT $VAR[TextPVREPGSkySportsPlusEventNo]: $INFO[ListItem.Label]</value>
+        <value condition="$EXP[PVR_Anova_Live_Football]">$INFO[ListItem.ChannelName]</value>
+        <value condition="$EXP[PVR_FHNatho_Live_Football]">$INFO[ListItem.ChannelName]</value>
+        <value condition="$EXP[PVR_Anova_SkySports+_Fixture]">EVENT $VAR[TextPVREPGSkySportsPlusEventNo]: $INFO[ListItem.Label]</value>
         <value>$INFO[ListItem.Label]</value>
     </variable>
     
     <variable name="TextPVRPlotboxHeader">
-        <value condition="String.IsEqual(ListItem.Label,No information available) + !Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,501)"></value>
-        <value condition="String.IsEmpty(ListItem.Label) + !Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,501)"></value>
-        <value condition="!$EXP[Live_Football_Anova] + !$EXP[Live_Football_FHNatho] + !$EXP[Live_Football_Anova_SkySportsPlus]">$VAR[TextPVREPGProgramInfo] : $INFO[ListItem.StartTime,,]$INFO[ListItem.EndTime, - ,]</value>
+        <value condition="String.IsEqual(ListItem.Label,No information available) + !$EXP[PVR_Anova_Live_Football] + !$EXP[PVR_FHNatho_Live_Football]"></value>
+        <value condition="String.IsEmpty(ListItem.Label) + !$EXP[PVR_Anova_Live_Football] + !$EXP[PVR_FHNatho_Live_Football]"></value>
+        <value condition="!$EXP[PVR_Anova_Live_Football] + !$EXP[PVR_FHNatho_Live_Football] + !$EXP[PVR_Anova_SkySports+_Fixture]">$VAR[TextPVREPGProgramInfo] : $INFO[ListItem.StartTime,,]$INFO[ListItem.EndTime, - ,]</value>
         <value>$VAR[TextPVREPGProgramInfo]</value>
     </variable>
     
     <variable name="TextPVREPGProgramInfo">
-        <value condition="$EXP[Standard_Channel]">$INFO[ListItem.Label]</value>
-        <value condition="$EXP[247_Channel]">$INFO[ListItem.ChannelName] ... All Day, Every Day</value>
-        <value condition="$EXP[Live_Football_Anova]">$INFO[ListItem.ChannelName]</value>
-        <value condition="$EXP[Live_Football_FHNatho]">$INFO[ListItem.ChannelName]</value>
-        <value condition="$EXP[Live_Football_Anova_SkySportsPlus]">EVENT $VAR[TextPVREPGSkySportsPlusEventNo]: $INFO[ListItem.Label]</value>
+        <value condition="$EXP[PVR_Anova_Live_Football]">$INFO[ListItem.ChannelName]</value>
+        <value condition="$EXP[PVR_FHNatho_Live_Football]">$INFO[ListItem.ChannelName]</value>
+        <value condition="$EXP[PVR_Anova_SkySports+_Fixture]">EVENT $VAR[TextPVREPGSkySportsPlusEventNo]: $INFO[ListItem.Label]</value>
         <value>$INFO[ListItem.Label]</value>
     </variable>  
 
@@ -217,23 +206,10 @@
     <!-- MISC369: Custom highlights for PVR widgets (DISABLED) -->
     <expression name="PVR_Hub_Visible">Window.IsVisible(10000) | Window.IsVisible(11107)</expression>
     
-    <!-- MISC353: START Custom Image_Foreground for Home Page PVR widgets (UNUSED) -->
+    <!-- MISC353: START Custom Image_Foreground for Home Page PVR widgets -->
     <variable name="Custom_Image_Fallback">
-        <!-- Football: Club Streams -->
-        
-        <value condition="[Integer.IsGreaterOrEqual(ListItem.ChannelNumberLabel,501) + Integer.IsLessOrEqual(ListItem.ChannelNumberLabel,799)]">special://userdata/customisations\PVR\EPG Artwork\Live Football.jpg</value>
-       
-        
-        <value condition="$EXP[Live_Football_Club_Channel]">$INFO[ListItem.Icon]</value>
-        <!-- Football: Fixture Streams -->
-        <value condition="$EXP[Live_Football_Anova_EPL_Fixture]">special://userdata/customisations\PVR\EPG Artwork\EPL.jpg</value>
-        <value condition="$EXP[Live_EPL_FHNatho]">special://userdata/customisations\PVR\EPG Artwork\EPL.jpg</value>
-        <value condition="$EXP[Live_Football_Anova_EFL_Fixture]">special://userdata/customisations\PVR\EPG Artwork\EFL.jpg</value>
-        <value condition="$EXP[Live_EFL_FHNatho]">special://userdata/customisations\PVR\EPG Artwork\EPL.jpg</value>
-        <value condition="$EXP[Live_Football_Anova_SPL_Fixture]">special://userdata/customisations\PVR\EPG Artwork\SPFL.png</value>
-        <value condition="$EXP[Live_Football_Anova_SPFLC_Fixture]">special://userdata/customisations\PVR\EPG Artwork\SPFL.png</value>
-        <value condition="$EXP[Live_Football_Anova_ScottishCup_Fixture]">special://userdata/customisations\PVR\EPG Artwork\SPFL.png</value>
-        <value condition="$EXP[Live_Football_Anova_UEFA_Fixture]">special://userdata/customisations\PVR\EPG Artwork\UEFA Nations League.png</value>
+        <!-- Live Football -->    
+        <value condition="$EXP[PVR_Anova_Live_Football] | $EXP[PVR_FHNatho_Live_Football]">special://userdata/customisations\PVR\EPG Artwork\Live Football.jpg</value>
         <!-- Sports Channel Listings (UK Football) -->
         <value condition="String.Contains(ListItem.Title,EPL)">special://userdata/customisations\PVR\EPG Artwork\EPL.jpg</value>
         <value condition="String.Contains(ListItem.Title,Premier League) + !String.Contains(ListItem.Title,Darts)">special://userdata/customisations\PVR\EPG Artwork\EPL.jpg</value>
@@ -258,12 +234,9 @@
         <value condition="String.Contains(ListItem.Title, NRL)">special://userdata/customisations\PVR\EPG Artwork\NRL.jpg</value>
         <value condition="String.Contains(ListItem.Title, Baseball)">special://userdata/customisations\PVR\EPG Artwork\MLB.jpg</value>
         <!-- Miscellaneous (Use Channel Icon) -->
-        <value condition="$EXP[Live_Football_Anova_SkySportsPlus]">$INFO[ListItem.Icon]</value>
-        <value condition="$EXP[Live_Football_Anova_MLS]">$INFO[ListItem.Icon]</value>
         <value condition="String.IsEqual(ListItem.Title,Stay tuned for the next broadcast)">$INFO[ListItem.Icon]</value>
         <value condition="String.IsEqual(ListItem.Title,Channel Off Air)">$INFO[ListItem.Icon]</value>
         <value condition="String.IsEqual(ListItem.Title,No information available)">$INFO[ListItem.Icon]</value>
-        <value condition="$EXP[247_Channel]">$INFO[ListItem.Icon]</value>
         <!-- Hacks for TMDB Helper inadvertant matches -->
         <!-- IPL -->
         <value condition="String.Contains(Window(Home).Property(TMDbHelper.ListItem.Current.BlurImage.Original),2pWpKLB)">special://userdata/customisations\PVR\EPG Artwork\Cricket.jpg</value>

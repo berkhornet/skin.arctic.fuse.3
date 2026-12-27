@@ -705,7 +705,7 @@
                             <align>center</align>
                             <aligny>center</aligny>
                             <aspectratio>keep</aspectratio>
-                            <visible>$EXP[Live_Football_Club_Channel]</visible>
+                            <visible>$EXP[PVR_Football_Club_Channel]</visible>
                         </control>
                         <!-- PVR301: Channel Resolution Icon -->
                         <control type="image">                      
@@ -717,7 +717,7 @@
                             <align>center</align>
                             <aligny>center</aligny>
                             <aspectratio>keep</aspectratio>
-                            <visible>!$EXP[Live_Football_Anova_SkySportsPlus]</visible>
+                            <visible>!$EXP[PVR_Anova_SkySports+_Fixture]</visible>
                         </control>                        
                     </control>
                 </control>
