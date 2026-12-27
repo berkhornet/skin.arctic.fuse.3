@@ -62,8 +62,8 @@
     <expression name="PVR_Football_Club_Channel">$EXP[PVR_Anova_EPL_Club] | $EXP[PVR_Anova_EFLC_Club] | $EXP[PVR_Anova_EFL1_Club] | $EXP[PVR_Anova_EFL2_Club] | $EXP[PVR_Anova_SPL_Club] | $EXP[PVR_FHNatho_SPL_Club]</expression>
     <expression name="PVR_Live_Football">$EXP[PVR_Anova_EPL] | $EXP[PVR_Anova_EFLC] | $EXP[PVR_Anova_EFL1] | $EXP[PVR_Anova_EFL2] | $EXP[PVR_Anova_EFL_Fixture] | $EXP[PVR_FHNatho_SPL_Club]</expression>
 
-    <!-- PVR301: START Variable for Channel Icon -->
-    <variable name="ImagePVREPGIcon">
+    <!-- PVR301: START Variable for Channel Logo -->
+    <variable name="PVR_ChannelLogo">
         <value condition="$EXP[PVR_Anova_EPL] | $EXP[PVR_FHNatho_EPL]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE EPL.png</value>
         <value condition="$EXP[PVR_Anova_EFLC] | $EXP[PVR_FHNatho_EFLC]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE EFL C.png</value>
         <value condition="$EXP[PVR_Anova_EFL1] | $EXP[PVR_FHNatho_EFL1]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE EFL L1.png</value>
@@ -79,7 +79,7 @@
         <value condition="$EXP[Live_SPL_Anova] | $EXP[Live_Football_FHNatho_SPL_Club]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE SPFL PREMIERSHIP.png</value>
         <value condition="$EXP[Live_SPFLC_Anova]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE SPFL CHAMPIONSHIP.png</value>
         <value condition="$EXP[Live_ScottishCup_Anova]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE SCOTTISH LEAGUE CUP.png</value -->             
-        <value>$INFO[ListItem.Icon]</value>
+        <value>$INFO[ListItem.ChannelLogo]</value>
 	</variable>
     <!-- PVR301: END Variable for Channel Icon -->
     
