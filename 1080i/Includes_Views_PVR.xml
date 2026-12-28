@@ -38,10 +38,10 @@
             </control -->            
             <!-- PVR305: START alternative group name control -->
             <control type="label">
-                <label fallback="19055">$INFO[Control.GetLabel(28)]</label>
-                <font>font_infotag_bold</font>
+                <label>Group: [UPPERCASE][COLOR e7ededed]$INFO[ListItem.ChannelGroup][/COLOR][/UPPERCASE][CR]Provider: [UPPERCASE][COLOR e7ededed]$INFO[ListItem.MediaProviders][/COLOR][/UPPERCASE]</label>
+                <font>font_tiny_bold</font>
                 <textcolor>$VAR[ColorHighlight]</textcolor>
-            </control>
+            </control>         
             <!-- PVR305: END alternative group name control -->
         </control>
     </include>
