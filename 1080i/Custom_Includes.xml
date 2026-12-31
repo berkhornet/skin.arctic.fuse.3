@@ -68,7 +68,7 @@
         <value condition="$EXP[PVR_Anova_EFL] | $EXP[PVR_FHNatho_EFL]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE EFL.png</value>
         <value condition="$EXP[PVR_Anova_SPL] | $EXP[PVR_FHNatho_SPL_Club]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE SPFL.png</value>
         <value condition="$EXP[PVR_Anova_UEFA_Fixture]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE UEFA.png</value>
-        <value condition="$EXP[PVR_Anova_SkySports+_Fixture]">special://userdata/customisations\PVR\PVR Logo Pack\SKY SPORTS+ EVENTS.png</value>
+        <value condition="$EXP[PVR_Anova_SkySports+_Fixture]">special://userdata/customisations\PVR\PVR Logo Pack\SKY SPORTS+ FHD.png</value>
         <value condition="$EXP[PVR_Anova_MLS_Fixture]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE MLS.png</value>
         <!--value condition="$EXP[Live_FAC_Anova] | $EXP[Live_FAC_FHNatho]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE FAC.png</value>
         <value condition="$EXP[Live_EFLPJT_FHNatho]">special://userdata/customisations\PVR\PVR Logo Pack\LIVE EFL.png</value>
