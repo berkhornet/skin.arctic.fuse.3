@@ -45,7 +45,7 @@
     <expression name="PVR_Anova_EFL2">$EXP[PVR_Anova_EFL2_Club] | $EXP[PVR_Anova_EFL2_Fixture]</expression>
     <expression name="PVR_Anova_EFL">$EXP[PVR_Anova_EFL_Fixture]</expression>
     <expression name="PVR_Anova_SPL">$EXP[PVR_Anova_SPL_Club] | $EXP[PVR_Anova_SPL_Fixture]</expression>
-    <expression name="PVR_Anova_Live_Football">$EXP[PVR_Anova_EPL] | $EXP[PVR_Anova_EFLC] | $EXP[PVR_Anova_EFL1] | $EXP[PVR_Anova_EFL2] | $EXP[PVR_Anova_EFL_Fixture] | $EXP[PVR_Anova_SPL]</expression>
+    <expression name="PVR_Anova_Live_Football">$EXP[PVR_Anova_EPL] | $EXP[PVR_Anova_EFLC] | $EXP[PVR_Anova_EFL1] | $EXP[PVR_Anova_EFL2] | $EXP[PVR_Anova_EFL_Fixture] | $EXP[PVR_Anova_SPL]  | $EXP[PVR_Anova_UEFA_Fixture] | $EXP[PVR_Anova_SkySports+_Fixture] | $EXP[PVR_Anova_MLS_Fixture]</expression>
     <!--  FH Natho Live Football Expressions --> 
     <expression name="PVR_FHNatho_EPL">$EXP[PVR_FHNatho] + String.StartsWith(ListItem.ChannelName,"LIVE EPL ")</expression>
     <expression name="PVR_FHNatho_EFL">$EXP[PVR_FHNatho] + String.StartsWith(ListItem.ChannelName,"LIVE EFL ")</expression>
@@ -53,7 +53,7 @@
     <expression name="PVR_FHNatho_EFL1">$EXP[PVR_FHNatho] + String.StartsWith(ListItem.ChannelName,"LIVE EFL ") + String.Contains(ListItem.ChannelName,"(L1)")</expression>
     <expression name="PVR_FHNatho_EFL2">$EXP[PVR_FHNatho] + String.StartsWith(ListItem.ChannelName,"LIVE EFL ") + String.Contains(ListItem.ChannelName,"(L2)")</expression>
     <expression name="PVR_FHNatho_SPL_Club">$EXP[PVR_FHNatho] + String.StartsWith(ListItem.ChannelName,"SPL ")</expression>     
-    <expression name="PVR_FHNatho_Live_Football">$EXP[PVR_FHNatho_EPL] | $EXP[PVR_FHNatho_EFLC] | $EXP[PVR_FHNatho_EFL1] | $EXP[PVR_FHNatho_EFL2] | $EXP[PVR_FHNatho_SPL_Club]</expression>   
+    <expression name="PVR_FHNatho_Live_Football">$EXP[PVR_FHNatho_EPL] | $EXP[PVR_FHNatho_EFL] | $EXP[PVR_FHNatho_EFLC] | $EXP[PVR_FHNatho_EFL1] | $EXP[PVR_FHNatho_EFL2] | $EXP[PVR_FHNatho_SPL_Club]</expression>   
     <!-- Summary Expressions -->
     <expression name="PVR_Football_Club_Channel">$EXP[PVR_Anova_EPL_Club] | $EXP[PVR_Anova_EFLC_Club] | $EXP[PVR_Anova_EFL1_Club] | $EXP[PVR_Anova_EFL2_Club] | $EXP[PVR_Anova_SPL_Club] | $EXP[PVR_FHNatho_SPL_Club]</expression>
     <expression name="PVR_Live_Football">$EXP[PVR_Anova_EPL] | $EXP[PVR_Anova_EFLC] | $EXP[PVR_Anova_EFL1] | $EXP[PVR_Anova_EFL2] | $EXP[PVR_Anova_EFL_Fixture] | $EXP[PVR_FHNatho_SPL_Club]</expression>
@@ -147,14 +147,14 @@
     
     <!-- PVR310: START Variables for EPG Plotbox -->
     <variable name="TextPVREPGProgramPlot">
-        <value condition="$EXP[PVR_Anova_Live_Football] | $EXP[PVR_FHNatho_Live_Football]">[CR]Live Football (Match Time Only).</value>
-        <value condition="$EXP[PVR_Anova_SkySports+_Fixture]">[CR]Live Football and other Sports Events (Event Time Only).</value>
+        <value condition="$EXP[PVR_Anova_SkySports+_Fixture]">[CR]Live Football and other Sports Events (Event Time Only).</value>	
+        <value condition="$EXP[PVR_Anova_Live_Football] | $EXP[PVR_FHNatho_Live_Football]">[CR]Live Football (Match Time Only).</value>		
         <value>$VAR[Label_Plot]</value>
     </variable>    
     <variable name="TextPVREPGProgramInfo">
+        <value condition="$EXP[PVR_Anova_SkySports+_Fixture]">Sky Sports+ Event $VAR[TextPVREPGSkySportsPlusEventNo]: $INFO[ListItem.Label]</value>	
         <value condition="$EXP[PVR_Anova_Live_Football]">$INFO[ListItem.ChannelName]</value>
-        <value condition="$EXP[PVR_FHNatho_Live_Football]">$INFO[ListItem.ChannelName]</value>
-        <value condition="$EXP[PVR_Anova_SkySports+_Fixture]">EVENT $VAR[TextPVREPGSkySportsPlusEventNo]: $INFO[ListItem.Label]</value>
+        <value condition="$EXP[PVR_FHNatho_Live_Football]">$INFO[ListItem.ChannelName]</value>		
         <value>$INFO[ListItem.Label]</value>
     </variable>   
     <variable name="TextPVRPlotboxHeader">
@@ -162,13 +162,7 @@
         <value condition="String.IsEmpty(ListItem.Label) + !$EXP[PVR_Anova_Live_Football] + !$EXP[PVR_FHNatho_Live_Football]"></value>
         <value condition="!$EXP[PVR_Anova_Live_Football] + !$EXP[PVR_FHNatho_Live_Football] + !$EXP[PVR_Anova_SkySports+_Fixture]">$VAR[TextPVREPGProgramInfo] : $INFO[ListItem.StartTime,,]$INFO[ListItem.EndTime, - ,]</value>
         <value>$VAR[TextPVREPGProgramInfo]</value>
-    </variable>   
-    <variable name="TextPVREPGProgramInfo">
-        <value condition="$EXP[PVR_Anova_Live_Football]">$INFO[ListItem.ChannelName]</value>
-        <value condition="$EXP[PVR_FHNatho_Live_Football]">$INFO[ListItem.ChannelName]</value>
-        <value condition="$EXP[PVR_Anova_SkySports+_Fixture]">EVENT $VAR[TextPVREPGSkySportsPlusEventNo]: $INFO[ListItem.Label]</value>
-        <value>$INFO[ListItem.Label]</value>
-    </variable>  
+    </variable>    
     <!-- PVR310: END Variables for EPG Plotbox -->
 
     <!-- MISC328: Expression for MISC328: Custom Layout Labels --> 
