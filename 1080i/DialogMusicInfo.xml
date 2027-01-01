@@ -52,17 +52,18 @@
                 <param name="posy">160</param>
             </include>
             <include>DialogInfo_Widget_Group</include>
-            <control type="grouplist" id="5000">
-                <include>DialogInfo_Widget_Grouplist</include>
-
-                <onup>8000</onup>
-                <onback>8000</onback>
-
+            <control type="group" id="5000">
+                <include>Animation_Group_Bumper</include>
+                <include content="Animation_Widget_FadeOut">
+                    <param name="condition">!ControlGroup(5000).HasFocus()</param>
+                </include>
                 <include>DialogInfo_MusicWidgets</include>
-
-                <include>Widget_End_Bumper</include>
             </control>
         </control>
+
+        <include content="Furniture_Footer_Right">
+            <param name="studio_visible">!$EXP[Exp_InfoDialogs_WidgetsGroup_HasFocus]</param>
+        </include>
 
         <include content="Object_Hidden_Button">
             <param name="id">6</param>

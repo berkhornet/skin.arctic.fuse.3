@@ -1547,6 +1547,16 @@ msgctxt "#31324"
 msgid "Content"
 msgstr ""
 
+#: /1080i/Includes_Views_Combined.xml
+msgctxt "#31325"
+msgid "Combined Mirrored"
+msgstr ""
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31326"
+msgid "A list of items with artwork and a short plot, beside the contents of the selected item."
+msgstr ""
+
 #: /1080i/Custom_1116_Dialog_Shortcuts.xml
 msgctxt "#31328"
 msgid "Edit widgets"
@@ -3334,6 +3344,11 @@ msgctxt "#31794"
 msgid "Menu style"
 msgstr ""
 
+#: /1080i/Dialog_InfoLine.xml
+msgctxt "#31795"
+msgid "Set as default"
+msgstr ""
+
 #: /1080i/Dialog_DialogSetupWizard.xml
 msgctxt "#31796"
 msgid "Use recommended defaults (TMDb Helper)"
@@ -3389,6 +3404,11 @@ msgctxt "#31806"
 msgid "A grid of items with a selector to switch widgets"
 msgstr ""
 
+#: /1080i/Dialog_InfoLine.xml
+msgctxt "#31807"
+msgid "Use these infoline settings for all movies, TV shows, seasons, sets, episodes and Live TV?"
+msgstr ""
+
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31808"
 msgid "Views"
@@ -3402,6 +3422,11 @@ msgstr ""
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31810"
 msgid "Tools"
+msgstr ""
+
+#: /1080i/Dialog_InfoLine.xml
+msgctxt "#31811"
+msgid "Reset the infoline settings for the current type or for all types?"
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml

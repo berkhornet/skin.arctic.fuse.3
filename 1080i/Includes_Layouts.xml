@@ -620,11 +620,34 @@
         </control>
     </include>
 
+    <include name="Layout_PVRGuide_Channels_Text">
+        <param name="selected">false</param>
+        <param name="visible">true</param>
+        <param name="right">0</param>
+        <definition>
+            <include content="Object_InfoCircle_Text_Top">
+                <include condition="$PARAM[selected]">Color_SelectedText</include>
+                <label>$INFO[ListItem.ChannelName]</label>
+                <left>80</left>
+                <right>$PARAM[right]</right>
+                <visible>$PARAM[visible]</visible>
+            </include>
+            <include content="Object_InfoCircle_Text_Sub">
+                <include condition="$PARAM[selected]">Color_SelectedText</include>
+                <label>$INFO[ListItem.ChannelNumberLabel,$LOCALIZE[19029] ,]</label>
+                <left>80</left>
+                <right>$PARAM[right]</right>
+                <visible>$PARAM[visible]</visible>
+            </include>
+        </definition>
+    </include>
+
     <include name="Layout_PVRGuide_Channels">
         <param name="detailed">false</param>
         <param name="selected">false</param>
         <param name="bottom">0</param>
         <param name="right">20</param>
+        <param name="indicator">ListItem.IsRecording | [ListItem.HasArchive + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)]</param>
         <definition>
             <control type="group">
                 <right>$PARAM[right]</right>
@@ -645,6 +668,8 @@
                         <!-- include content="Object_InfoCircle" condition="!$PARAM[selected]">
                             <param name="name">$INFO[ListItem.ChannelNumberLabel,$LOCALIZE[19029] ,]</param>
                             <param name="role">$INFO[ListItem.ChannelName]</param>
+                            <include content="Object_InfoCircle">
+                            <param name="include_labels">false</param>
                             <include content="Object_InfoCircle_Image">
                                 <param name="colordiffuse">main_bg_90</param>
                                 <param name="icon">common/white.png</param>
@@ -656,22 +681,14 @@
                                 <param name="aspectratio">keep</param>
                                 <param name="bordersize">5</param>
                             </include>
-                        </include>
-                        <include content="Object_InfoCircle" condition="$PARAM[selected]">
-                            <param name="name">$INFO[ListItem.ChannelNumberLabel,$LOCALIZE[19029] ,]</param>
-                            <param name="role">$INFO[ListItem.ChannelName]</param>
-                            <param name="textcolor_top">$VAR[ColorSelected]</param>
-                            <param name="textcolor_sub">$VAR[ColorSelected]</param>
-                            <include content="Object_InfoCircle_Image">
-                                <param name="colordiffuse">main_bg_90</param>
-                                <param name="icon">common/white.png</param>
-                                <param name="background">false</param>
+                            <include content="Layout_PVRGuide_Channels_Text">
+                                <param name="selected">$PARAM[selected]</param>
+                                <param name="visible">![$PARAM[indicator]]</param>
                             </include>
-                            <include content="Object_InfoCircle_Image">
-                                <param name="colordiffuse">white</param>
-                                <param name="icon">$VAR[Image_Poster]</param>
-                                <param name="aspectratio">keep</param>
-                                <param name="bordersize">5</param>
+                            <include content="Layout_PVRGuide_Channels_Text">
+                                <param name="selected">$PARAM[selected]</param>
+                                <param name="visible">[$PARAM[indicator]]</param>
+                                <param name="right">30</param>
                             </include>
                         </include -->
                         <!-- PVR301: END Remove original "Unselected" Channel Details -->
@@ -721,6 +738,19 @@
                         </control>                        
                     </control>
                 </control>
+                <control type="image">
+                    <centerright>40</centerright>
+                    <centertop>50%</centertop>
+                    <width>24</width>
+                    <height>24</height>
+                    <aspectratio align="center" aligny="center">keep</aspectratio>
+                    <include content="Color_SelectedImage" condition="$PARAM[selected]">
+                        <param name="variant">_PVRIndicator</param>
+                    </include>
+                    <colordiffuse>main_fg_70</colordiffuse>
+                    <texture>$VAR[Image_PVRGuide_Indicator]</texture>
+                    <visible>$PARAM[indicator]</visible>
+                </control>
             </control>
         </definition>
     </include>
@@ -735,14 +765,8 @@
                 <include content="Layout_PVRGuide_Channels">
                     <param name="detailed">$PARAM[detailed]</param>
                     <param name="selected">$PARAM[selected]</param>
+                    <param name="indicator">ListItem.IsRecording</param>
                 </include>
-                <control type="image">
-                    <right>50</right>
-                    <centertop>50%</centertop>
-                    <aspectratio align="right">keep</aspectratio>
-                    <height>32</height>
-                    <texture>$VAR[Image_PVRGuide_Indicator]</texture>
-                </control>
             </control>
             <control type="group">
                 <left>$PARAM[channelwidth]</left>
@@ -1229,7 +1253,6 @@
     <include name="Layout_MediaList">
         <param name="detailed">false</param>
         <param name="selected">false</param>
-        <param name="variation">false</param>
         <param name="misc">0</param>
         <definition>
             <control type="group">
@@ -1246,16 +1269,10 @@
                 <control type="group">
                     <height>80</height>
                     <left>-20</left>
-                    <include content="Object_Right" condition="$PARAM[variation] + ![$PARAM[indicator]]">
-                        <param name="right">0</param>
-                    </include>
                     <right>60</right>
                     <control type="group">
                         <height>80</height>
                         <left>40</left>
-                        <include content="Object_Right" condition="$PARAM[variation]">
-                            <param name="right">60</param>
-                        </include>
                         <control type="group">
                             <centertop>50%</centertop>
                             <width>50</width>
@@ -1282,23 +1299,25 @@
                                 <include content="Object_InfoCircle_Image">
                                     <param name="colordiffuse">white</param>
                                     <param name="icon">$VAR[Image_MediaList_Thumb]</param>
+                                    <param name="fallback">$INFO[ListItem.Art(thumb)]</param>
                                 </include>
                             </control>
                         </control>
 
-                        <include content="Layout_MediaList_Text" condition="![$PARAM[variation]] + ![$PARAM[detailed]]">
+                        <include content="Layout_MediaList_Text" condition="![$PARAM[detailed]]">
                             <param name="selected">$PARAM[selected]</param>
                             <param name="right">200</param>
                             <param name="visible">$EXP[Exp_ListItem_HasMediaListColumns]</param>
                         </include>
-                        <include content="Layout_MediaList_Text" condition="![$PARAM[variation]] + $PARAM[detailed]">
+                        <include content="Layout_MediaList_Text" condition="$PARAM[detailed]">
                             <param name="selected">$PARAM[selected]</param>
                             <param name="right">120</param>
                             <param name="visible">$EXP[Exp_ListItem_HasMediaListColumns]</param>
                         </include>
                         <include content="Layout_MediaList_Text">
                             <param name="selected">$PARAM[selected]</param>
-                            <param name="visible">$PARAM[variation] | ![$EXP[Exp_ListItem_HasMediaListColumns]]</param>
+                            <param name="right">60</param>
+                            <param name="visible">![$EXP[Exp_ListItem_HasMediaListColumns]]</param>
                         </include>
                         <control type="label">
                             <right>120</right>
@@ -1307,7 +1326,6 @@
                             <label>$VAR[Label_MediaList_Year]</label>
                             <align>right</align>
                             <visible>![$PARAM[detailed]]</visible>
-                            <visible>![$PARAM[variation]]</visible>
                             <visible>$EXP[Exp_ListItem_HasMediaListColumns]</visible>
                         </control>
                         <control type="label">
@@ -1315,7 +1333,6 @@
                             <right>0</right>
                             <font>font_mini</font>
                             <include condition="$PARAM[selected]">Color_SelectedText</include>
-                            <visible>![$PARAM[variation]]</visible>
                             <label>$VAR[Label_MediaList_Rating,            ,]</label>
                             <align>right</align>
                             <visible>$EXP[Exp_ListItem_HasMediaListColumns]</visible>
@@ -1326,7 +1343,6 @@
                         <param name="selected">$PARAM[selected]</param>
                         <centertop>50%</centertop>
                         <centerright>80</centerright>
-                        <visible>![$PARAM[variation]]</visible>
                         <visible>$EXP[Exp_ListItem_HasMediaListColumns]</visible>
                     </include>
                     <include condition="$PARAM[indicator]" content="Object_Indicator_List">
@@ -1334,7 +1350,7 @@
                         <param name="selected">$PARAM[selected]</param>
                         <centertop>50%</centertop>
                         <centerright>15</centerright>
-                        <visible>![$EXP[Exp_ListItem_HasMediaListColumns]] | $PARAM[variation]</visible>
+                        <visible>![$EXP[Exp_ListItem_HasMediaListColumns]]</visible>
                     </include>
                 </control>
 
@@ -1344,8 +1360,25 @@
         </definition>
     </include>
 
+    <include name="Layout_MediaList_Detailed_Title">
+        <param name="selected">false</param>
+        <definition>
+            <control type="label">
+                <label>$INFO[ListItem.Label]</label>
+                <font>font_main_bold</font>
+                <include condition="$PARAM[selected]">Color_SelectedText</include>
+                <textcolor>main_fg_90</textcolor>
+                <right>$PARAM[right]</right>
+                <visible>$PARAM[visible]</visible>
+            </control>
+        </definition>
+    </include>
+
     <include name="Layout_MediaList_Detailed">
+        <!-- detailed: square artwork instead of landscape, as wide as the artwork of a 198.33 row is high -->
         <param name="detailed">false</param>
+        <param name="square_w">133.33</param>
+        <param name="square_diffuse">diffuse/square_w133_h133.png</param>
         <param name="selected">false</param>
         <param name="variation">false</param>
         <param name="icon">$VAR[Image_Landscape]</param>
@@ -1370,6 +1403,9 @@
                         <visible>$PARAM[selected]</visible>
                     </control>
                     <control type="group">
+                        <include content="Object_Width" condition="$PARAM[detailed]">
+                            <param name="width">$PARAM[square_w]</param>
+                        </include>
                         <width>$PARAM[misc]</width>
                         <top>20</top>
                         <bottom>20</bottom>
@@ -1378,10 +1414,17 @@
                             <param name="selected">$PARAM[selected]</param>
                             <param name="shadow_colordiffuse">$PARAM[shadow_colordiffuse]</param>
                         </include>
-                        <include content="Object_Layout_Image_Icon">
+                        <include content="Object_Layout_Image_Icon" condition="![$PARAM[detailed]]">
                             <param name="diffuse">$PARAM[diffuse]</param>
                             <param name="icon">$PARAM[icon]</param>
                             <param name="main_artwork">Art(fanart)</param>
+                            <param name="selected">$PARAM[selected]</param>
+                            <param name="aspectratio">scale</param>
+                        </include>
+                        <include content="Object_Layout_Image_Icon" condition="$PARAM[detailed]">
+                            <param name="diffuse">$PARAM[square_diffuse]</param>
+                            <param name="icon">$VAR[Image_Square]</param>
+                            <param name="main_artwork">Art(poster)</param>
                             <param name="selected">$PARAM[selected]</param>
                             <param name="aspectratio">scale</param>
                         </include>
@@ -1397,6 +1440,9 @@
                     <control type="group">
                         <top>-5</top>
                         <bottom>25</bottom>
+                        <include content="Object_Left" condition="$PARAM[detailed]">
+                            <param name="left">$PARAM[square_w]</param>
+                        </include>
                         <left>$PARAM[misc]</left>
                         <control type="group">
                             <top>$PARAM[variation]</top>
@@ -1407,13 +1453,17 @@
                                 <top>10</top>
                                 <height>80</height>
 
-                                <control type="label">
-                                    <label>$INFO[ListItem.Label]</label>
-                                    <font>font_main_bold</font>
-                                    <include condition="$PARAM[selected]">Color_SelectedText</include>
-                                    <textcolor>main_fg_90</textcolor>
-                                    <right>320</right>
-                                </control>
+                                <include content="Layout_MediaList_Detailed_Title">
+                                    <param name="selected">$PARAM[selected]</param>
+                                    <param name="right">320</param>
+                                    <param name="visible">$EXP[Exp_ListItem_HasExpandedDetails]</param>
+                                </include>
+                                <!-- Only the indicator beside the title -->
+                                <include content="Layout_MediaList_Detailed_Title">
+                                    <param name="selected">$PARAM[selected]</param>
+                                    <param name="right">60</param>
+                                    <param name="visible">!$EXP[Exp_ListItem_HasExpandedDetails]</param>
+                                </include>
 
                                 <control type="group">
                                     <visible>![$EXP[Exp_IsGenre] | $EXP[Exp_IsStudio] | $EXP[Exp_IsCountry]]</visible>
