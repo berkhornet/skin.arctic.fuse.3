@@ -589,9 +589,11 @@
                 <left>10</left>
                 <align>left</align>
                 <aligny>center</aligny>
-                <font>font_tiny</font>
+                <!-- PVR313: font changed from font_tiny -->
+                <font>font_tiny_bold</font>
                 <label>$INFO[ListItem.Label]</label>
-                <textcolor>main_fg_70</textcolor>
+                <!-- PVR313: textcolor changed from main_fg_70 -->
+                <textcolor>main_fg_90</textcolor>
                 <shadowcolor>main_bg_12</shadowcolor>
             </control>
         </control>
@@ -608,9 +610,11 @@
             <control type="label">
                 <top>15</top>
                 <aligny>top</aligny>
-                <font>font_tiny</font>
+                <!-- PVR313: font changed from font_tiny -->
+                <font>font_tiny_bold</font>
                 <label>$INFO[ListItem.Label]</label>
-                <textcolor>main_fg_70</textcolor>
+                <!-- PVR313: textcolor changed from main_fg_70 -->
+                <textcolor>main_fg_90</textcolor>
                 <shadowcolor>main_bg_12</shadowcolor>
             </control>
         </control>
@@ -649,17 +653,22 @@
                 <right>$PARAM[right]</right>
                 <left>20</left>
                 <bottom>$PARAM[bottom]</bottom>
-                <include content="Object_Control" condition="$PARAM[selected]">
+                <!-- PVR301: Remove "Selected Highlight" from Channel -->
+                <!-- include content="Object_Control" condition="$PARAM[selected]">
                     <param name="control">image</param>
                     <include>Texture_Menu_Highlight_H</include>
-                </include>
+                </include -->
                 <control type="group">
                     <height>80</height>
                     <centertop>50%</centertop>
                     <left>-20</left>
                     <right>40</right>
                     <control type="group">
-                        <include content="Object_InfoCircle">
+                        <!-- PVR301: START Remove original "Unselected" Channel Details -->
+                        <!-- include content="Object_InfoCircle" condition="!$PARAM[selected]">
+                            <param name="name">$INFO[ListItem.ChannelNumberLabel,$LOCALIZE[19029] ,]</param>
+                            <param name="role">$INFO[ListItem.ChannelName]</param>
+                            <include content="Object_InfoCircle">
                             <param name="include_labels">false</param>
                             <include content="Object_InfoCircle_Image">
                                 <param name="colordiffuse">main_bg_90</param>
@@ -681,7 +690,52 @@
                                 <param name="visible">[$PARAM[indicator]]</param>
                                 <param name="right">30</param>
                             </include>
-                        </include>
+                        </include -->
+                        <!-- PVR301: END Remove original "Unselected" Channel Details -->
+                        <!-- PVR301: Channel Number -->
+                        <control type="label">                          
+                            <left>45</left>
+                            <top>13</top>
+                            <width>60</width>
+                            <height>53</height>                                 
+                            <align>left</align>
+                            <label>$INFO[ListItem.ChannelNumberLabel]</label>
+                        </control>
+                        <!-- PVR301: Channel Icon -->
+                        <control type="image">                          
+                            <left>107</left>
+                            <top>8</top>
+                            <width>203</width>
+                            <height>64</height>                                 
+                            <texture>$VAR[PVR_ChannelLogo]</texture>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <aspectratio>keep</aspectratio>
+                        </control>
+                        <!-- PVR301: For Club Specific Channels, display Icon (Club Badge) -->
+                        <control type="image">  
+                            <left>327</left>
+                            <top>16</top>
+                            <width>60</width>
+                            <height>60</height>                                 
+                            <texture>$INFO[ListItem.Icon]</texture>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <aspectratio>keep</aspectratio>
+                            <visible>$EXP[PVR_Football_Club_Channel]</visible>
+                        </control>
+                        <!-- PVR301: Channel Resolution Icon -->
+                        <control type="image">                      
+                            <left>322</left>
+                            <top>32</top>
+                            <width>70</width>
+                            <height>38</height>                                 
+                            <texture>$VAR[ImagePVRChannelResolutionIcon]</texture>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <aspectratio>keep</aspectratio>
+                            <visible>!$EXP[PVR_Anova_SkySports+_Fixture]</visible>
+                        </control>                        
                     </control>
                 </control>
                 <control type="image">
@@ -837,7 +891,8 @@
             </include>
 
             <!-- No Indicator Text -->
-            <include content="Object_InfoCircle_Text_Top">
+            <!-- PVR302: START custom label -->            
+            <!-- include content="Object_InfoCircle_Text_Top">
                 <param name="id">1</param>
                 <include condition="$PARAM[selected] + false">Color_SelectedText</include>
                 <label>$VAR[Label_PVRPrograms]</label>
@@ -846,8 +901,22 @@
                 <left>$PARAM[left_text]</left>
                 <right>40</right>
                 <visible>![ListItem.IsRecording | ListItem.HasTimer | [ListItem.IsPlayable + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)]]</visible>
-            </include>
-            <include content="Object_InfoCircle_Text_Sub">
+            </include -->
+
+            <control type="label" id="1">
+                <font>font_mini_bold</font>
+                <label>$VAR[Label_PVRPrograms]</label>
+                <align>left</align>
+                <left>$PARAM[left_text]</left>
+                <right>40</right>
+                <include condition="$PARAM[selected] + false">Color_SelectedText</include>
+                <textcolor>main_fg_90</textcolor>
+                <visible>![ListItem.IsRecording | ListItem.HasTimer | [ListItem.IsPlayable + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)]]</visible>
+            </control>
+            <!-- PVR302: END custom label -->                      
+
+            <!-- PVR302: START Remove Genre -->
+            <!-- include content="Object_InfoCircle_Text_Sub">
                 <param name="id">1</param>
                 <include condition="$PARAM[selected] + false">Color_SelectedText</include>
                 <label>$INFO[ListItem.Genre]</label>
@@ -856,10 +925,12 @@
                 <left>$PARAM[left_text]</left>
                 <right>40</right>
                 <visible>![ListItem.IsRecording | ListItem.HasTimer | [ListItem.IsPlayable + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)]]</visible>
-            </include>
+            </include -->
+            <!-- PVR302: END Remove Genre -->
 
             <!-- Indicator Text -->
-            <include content="Object_InfoCircle_Text_Top">
+            <!-- PVR302: START custom label -->                        
+            <!-- include content="Object_InfoCircle_Text_Top">
                 <param name="id">1</param>
                 <include condition="$PARAM[selected] + false">Color_SelectedText</include>
                 <label>$VAR[Label_PVRPrograms]</label>
@@ -868,8 +939,22 @@
                 <left>$PARAM[left_text_slide]</left>
                 <right>40</right>
                 <visible>[ListItem.IsRecording | ListItem.HasTimer | [ListItem.IsPlayable + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)]]</visible>
-            </include>
-            <include content="Object_InfoCircle_Text_Sub">
+            </include -->
+            
+            <control type="label" id="1">
+                <font>font_mini_bold</font>
+                <label>$VAR[Label_PVRPrograms]</label>
+                <align>left</align>
+                <left>$PARAM[left_text_slide]</left>
+                <right>40</right>
+                <include condition="$PARAM[selected] + false">Color_SelectedText</include>
+                <textcolor>main_fg_90</textcolor>
+                <visible>[ListItem.IsRecording | ListItem.HasTimer | [ListItem.IsPlayable + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)]]</visible>
+            </control>            
+            <!-- PVR302: END custom label -->                      
+            
+            <!-- PVR302: START Remove Genre -->            
+            <!-- include content="Object_InfoCircle_Text_Sub">
                 <param name="id">1</param>
                 <include condition="$PARAM[selected] + false">Color_SelectedText</include>
                 <label>$INFO[ListItem.Genre]</label>
@@ -878,7 +963,8 @@
                 <left>$PARAM[left_text_slide]</left>
                 <right>40</right>
                 <visible>[ListItem.IsRecording | ListItem.HasTimer | [ListItem.IsPlayable + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)]]</visible>
-            </include>
+            </include -->
+            <!-- PVR302: END Remove Genre -->
 
             <control type="group">
                 <left>$PARAM[left_text]</left>
@@ -891,7 +977,8 @@
                     <include content="Object_ColorDiffuse" condition="$PARAM[selected] + false">
                         <param name="colordiffuse">$VAR[ColorSelected]</param>
                     </include>
-                    <colordiffuse>main_fg_70</colordiffuse>
+                    <!-- PVR302: colordiffuse changed from main_fg_70 -->
+                    <colordiffuse>main_fg_100</colordiffuse>
                     <texture>$VAR[Image_PVRGuide_Indicator]</texture>
                 </control>
             </control>
@@ -1342,6 +1429,8 @@
                             <param name="aspectratio">scale</param>
                         </include>
                         <include content="Object_ContentBanner" condition="$PARAM[indicator]">
+                            <!-- MISC352: "selected" parameter added so banner only displays on focussed item for Kodi Library items -->
+                            <param name="selected">$PARAM[selected]</param>                        
                         </include>
 
                         <include content="Object_TraktOverlays" condition="$PARAM[indicator] + [Skin.HasSetting(Indicator.TraktWatchlist) | Skin.HasSetting(Indicator.TraktFavourites)]">
@@ -3248,14 +3337,18 @@
                         <param name="focusbounce">true</param>
                     </include>
                 </control>
-                <include content="Layout_Labels" condition="![$PARAM[variation]] + ![$PARAM[panel]]">
+                <!-- MISC328: No labels on Icon/Square Home Page widgets - "  + condition !$EXP[Home_Page]" added -->
+                <!-- include content="Layout_Labels" condition="![$PARAM[variation]] + ![$PARAM[panel]]" -->               
+                <include content="Layout_Labels" condition="![$PARAM[variation]] + ![$PARAM[panel]] + !$EXP[Home_Page]"> 
                     <param name="top">10</param>
                     <param name="item_h">$PARAM[item_h]</param>
                     <param name="affix">$PARAM[affix]</param>
                     <param name="textcolor">$PARAM[textcolor]</param>
                     <param name="use_label2">$PARAM[use_label2]</param>
                 </include>
-                <include content="Layout_Panel_Labels" condition="![$PARAM[variation]] + $PARAM[panel]">
+                <!-- MISC328: No labels on Icon/Square Home Page widgets - "  + condition !$EXP[Home_Page]" added -->                
+                <!-- include content="Layout_Panel_Labels" condition="![$PARAM[variation]] + $PARAM[panel]" -->
+                <include content="Layout_Panel_Labels" condition="![$PARAM[variation]] + $PARAM[panel] + !$EXP[Home_Page]">
                     <param name="main_artwork">Art(poster)</param>
                     <param name="selected">$PARAM[selected]</param>
                     <param name="item_h">$PARAM[item_h]</param>
@@ -3289,7 +3382,9 @@
             </include>
             <control type="group">
                 <height>$PARAM[item_h]</height>
-                <include content="Object_ProgressLine">
+                <!-- MISC328: No progress line on Home Page widgets - "  + condition !$EXP[Home_Page]" added -->              
+                <!-- include content="Object_ProgressLine" -->
+                <include content="Object_ProgressLine" condition="!$EXP[Home_Page]">  
                     <param name="progress">ListItem.$PARAM[progress]</param>
                     <param name="centerbottom">$PARAM[progress_centerbottom]</param>
                 </include>
@@ -3666,12 +3761,16 @@
                     <param name="bottom">$PARAM[panel_bottom]</param>
                 </include>
 
-                <include content="Object_ItemBack">
+                <!-- MISC369: Custom highlights for PVR widgets: condition added -->
+                <!-- include content="Object_ItemBack" -->
+                <include content="Object_ItemBack" condition="!$EXP[PVR_Hub_Visible]"> 
                     <param name="selected">$PARAM[selected]</param>
                     <param name="shadow_colordiffuse">$PARAM[shadow_colordiffuse]</param>
                 </include>
 
-                <include content="Object_Control" condition="$PARAM[selected]">
+                <!-- MISC369: Custom highlights for PVR widgets: + !$EXP[PVR_Hub_Visible] added to condition -->
+                <!-- include content="Object_Control" condition="$PARAM[selected]" -->
+                <include content="Object_Control" condition="$PARAM[selected] + !$EXP[PVR_Hub_Visible]">
                     <param name="control">image</param>
                     <include content="Texture_Box_Highlight_V">
                         <param name="variant">-backing</param>
@@ -3710,12 +3809,17 @@
                 </include>
 
                 <include content="Object_ContentBanner" condition="$PARAM[indicator]">
+                    <!-- MISC352: "selected" parameter added so banner only displays on focussed item for Kodi Library items -->
+                    <param name="selected">$PARAM[selected]</param>                 
                 </include>
 
                 <include content="Object_TraktOverlays" condition="$PARAM[indicator] + [Skin.HasSetting(Indicator.TraktWatchlist) | Skin.HasSetting(Indicator.TraktFavourites)]">
                 </include>
 
-                <include content="Layout_Labels" condition="![$PARAM[detailed]] + ![$PARAM[panel]]">
+                <!-- MISC328: No labels on Landscape Home Page widgets -->
+                <!-- MISC328: " + !$EXP[Home_Page]"  added to condition -->
+                <!-- include content="Layout_Labels" condition="![$PARAM[detailed]] + ![$PARAM[panel]]" -->
+                <include content="Layout_Labels" condition="![$PARAM[detailed]] + ![$PARAM[panel]] + !$EXP[Home_Page]"> 
                     <param name="top">10</param>
                     <param name="item_h">$PARAM[item_h]</param>
                     <param name="affix">$PARAM[affix]</param>
@@ -3728,7 +3832,10 @@
                     <param name="selected">$PARAM[selected]</param>
                 </include>
 
-                <include content="Layout_Panel_Labels" condition="![$PARAM[detailed]] + $PARAM[panel]">
+                <!-- MISC328: No labels on Landscape Home Page widgets -->
+                <!-- MISC328: " + !$EXP[Home_Page]"  added to condition -->
+                <!-- include content="Layout_Panel_Labels" condition="![$PARAM[detailed]] + $PARAM[panel]" -->
+                <include content="Layout_Panel_Labels" condition="![$PARAM[detailed]] + $PARAM[panel] + !$EXP[Home_Page]">  
                     <param name="main_artwork">Art(fanart)</param>
                     <param name="selected">$PARAM[selected]</param>
                     <param name="include_generic">$PARAM[include_generic]</param>
@@ -3825,7 +3932,9 @@
                     <visible>$PARAM[misc]</visible>
                 </include>
 
-                <include content="Object_ProgressLine">
+                <!-- MISC328: No progress line on Home Page widgets - "  + condition !$EXP[Home_Page]" added -->              
+                <!-- include content="Object_ProgressLine" -->
+                <include content="Object_ProgressLine" condition="!$EXP[Home_Page]"> 
                     <param name="progress">ListItem.$PARAM[progress]</param>
                     <param name="centerbottom">$PARAM[progress_centerbottom]</param>
                 </include>

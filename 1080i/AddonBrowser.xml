@@ -21,7 +21,9 @@
                         <param name="width">settings_category_w</param>
                         <param name="control">fixedlist</param>
                         <param name="textcolor">main_fg</param>
-                        <focusposition>4</focusposition>
+                        <!-- MISC366: Addon Browser focus on first item -->
+                        <!-- focusposition>4</focusposition -->
+                        <focusposition>0</focusposition>
                         <movement>4</movement>
                         <!-- Moving to the categories clears the search, which restores the normal panel -->
                         <onfocus condition="!String.IsEmpty(Control.GetLabel(6100).index(1))">RunScript(script.skinvariables,set_editcontrol=6100,setfocus=6000)</onfocus>
