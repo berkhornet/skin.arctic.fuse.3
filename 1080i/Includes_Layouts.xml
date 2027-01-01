@@ -665,10 +665,7 @@
                     <right>40</right>
                     <control type="group">
                         <!-- PVR301: START Remove original "Unselected" Channel Details -->
-                        <!-- include content="Object_InfoCircle" condition="!$PARAM[selected]">
-                            <param name="name">$INFO[ListItem.ChannelNumberLabel,$LOCALIZE[19029] ,]</param>
-                            <param name="role">$INFO[ListItem.ChannelName]</param>
-                            <include content="Object_InfoCircle">
+                        <!-- include content="Object_InfoCircle">
                             <param name="include_labels">false</param>
                             <include content="Object_InfoCircle_Image">
                                 <param name="colordiffuse">main_bg_90</param>
@@ -738,7 +735,8 @@
                         </control>                        
                     </control>
                 </control>
-                <control type="image">
+                <!-- PVR301: START hide channel catchup indicator -->            
+                <!-- control type="image">
                     <centerright>40</centerright>
                     <centertop>50%</centertop>
                     <width>24</width>
@@ -750,7 +748,8 @@
                     <colordiffuse>main_fg_70</colordiffuse>
                     <texture>$VAR[Image_PVRGuide_Indicator]</texture>
                     <visible>$PARAM[indicator]</visible>
-                </control>
+                </control -->
+                <!-- PVR301: END hide channel catchup indicator -->                          
             </control>
         </definition>
     </include>
